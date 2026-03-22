@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <title>For You ❤️</title>
+
   <style>
     body {
       margin: 0;
       overflow: hidden;
-      background: pink;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
       height: 100vh;
+      font-family: Arial;
       display: flex;
       justify-content: center;
       align-items: center;
       flex-direction: column;
-      font-family: Arial;
     }
 
     h1 {
       color: white;
-      font-size: 40px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      font-size: 42px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.25);
       z-index: 2;
     }
 
@@ -30,6 +31,7 @@
       font-size: 40px;
       animation: float 4s linear infinite;
       opacity: 0.9;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
     }
 
     @keyframes float {
@@ -38,23 +40,53 @@
         opacity: 1;
       }
       100% {
-        transform: translateY(-10vh) scale(1.6);
+        transform: translateY(-10vh) scale(1.7);
         opacity: 0;
       }
     }
 
-    /* 🐸 小青蛙 */
+    /* 🐸 立体小青蛙 */
     .frog {
       position: absolute;
-      bottom: 30px;
-      font-size: 80px;
-      animation: jump 1.5s ease-in-out infinite;
+      bottom: 40px;
+      font-size: 90px;
+      animation: jump 1.6s ease-in-out infinite;
+      text-shadow:
+        0 2px 0 #1e7a3a,
+        0 4px 0 #145a2a,
+        0 6px 15px rgba(0,0,0,0.3);
+      transform-origin: center;
     }
 
     @keyframes jump {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-25px) scale(1.05);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
     }
+
+    /* 小装饰光点 */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 3s infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
   </style>
 </head>
 
@@ -62,9 +94,11 @@
 
 <h1>sy i love you ❤️</h1>
 
+<!-- 🐸 小青蛙 -->
 <div class="frog" style="left: 20%;">🐸</div>
 
 <script>
+  // ❤️ 爱心生成
   function createHeart() {
     const heart = document.createElement("div");
     heart.innerHTML = "❤️";
@@ -81,6 +115,21 @@
   }
 
   setInterval(createHeart, 120);
+
+  // ✨ 小光点
+  function createSparkle() {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(s);
+
+    setTimeout(() => {
+      s.remove();
+    }, 5000);
+  }
+
+  setInterval(createSparkle, 300);
 </script>
 
 </body>
